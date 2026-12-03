@@ -1,6 +1,6 @@
 # Documentação do GESTOQUE
 
-Documentos de especificação enviados pelo responsável do projeto. Cada PDF original tem ao lado uma cópia em texto (`.txt`), extraída automaticamente para facilitar busca e leitura.
+Documentos de especificação enviados pelo responsável do projeto. Cada PDF original tem ao lado uma cópia em texto (`.txt`), extraída automaticamente para facilitar busca e leitura. Arquivos em `docs/especificacao/`.
 
 | Documento | Tema |
 | --- | --- |
@@ -44,5 +44,21 @@ Documentos de especificação enviados pelo responsável do projeto. Cada PDF or
 | DOC-038 | Arquitetura de busca, histórico, linha do tempo e rastreabilidade da jornada operacional |
 | DOC-039 | Arquitetura de documentos, comprovantes, anexos e evidências operacionais |
 | DOC-040 | Arquitetura de integrações externas e interfaces de sistemas |
+| DOC-041 | Arquitetura de confiabilidade, idempotência, falhas, retentativas e reconciliação |
+| DOC-042 | Arquitetura de backup, recuperação, continuidade e resiliência |
 
-Arquivos em `docs/especificacao/`.
+## Documentos de fechamento e regras complementares
+
+| Documento | Tema |
+| --- | --- |
+| FECHAMENTO DA REVISÃO ARQUITETURAL (DOC-001 a DOC-042) | Registro oficial de consolidação: decisões confirmadas, pendências, gates e próxima etapa. Ler primeiro. |
+| REGRA — Escopo de acesso do solicitante aos associados | Quem pode solicitar para quais associados; validação por item do pedido |
+| REGRA — Responsabilidade financeira e pagamento por associado | Obrigação financeira individualizada por associado; solicitante ≠ responsável financeiro |
+
+## Observações sobre o acervo
+
+- DOC-037 não foi recebido.
+- DOC-030 e DOC-035 tratam de notificações com conteúdos diferentes; DOC-031 e DOC-036 tratam de busca/filtros com conteúdos diferentes. Falta definir qual é a fonte oficial de cada tema (princípio de fonte única, item 46 do Fechamento).
+- O arquivo do DOC-005 traz "V0.2" no nome, mas o conteúdo declara versão 0.3.
+
+O roteiro de trabalho derivado do Fechamento está em `roadmap.md`, na raiz do projeto.
