@@ -14,5 +14,15 @@ Documentos de especificação enviados pelo responsável do projeto. Cada PDF or
 | DOC-008 | UX/UI e arquitetura de experiência |
 | DOC-009 | Arquitetura funcional e matriz de módulos, permissões e escopo |
 | DOC-010 | Arquitetura dos processos e máquina de estados |
+| DOC-011 | Arquitetura de dados operacionais e econômicos |
+| DOC-012 | Arquitetura de integração entre os domínios operacionais |
+| DOC-013 | Máquina de estados de pedido e item do pedido |
+| DOC-014 | Máquina de estados financeiros |
+| DOC-015 | Máquina de estados de estoque |
+| DOC-016 | Arquitetura de autorizações, escopos e responsabilidades |
+| DOC-017 | Arquitetura de segurança, auditoria e rastreabilidade |
+| DOC-018 | Arquitetura de relatórios, indicadores e acesso à informação |
+| DOC-019 | Arquitetura de configuração, parametrização e personalização por tenant |
+| DOC-020 | Arquitetura de catálogo, produtos, preços e histórico comercial |
 
 Arquivos em `docs/especificacao/`.
