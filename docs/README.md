@@ -24,5 +24,15 @@ Documentos de especificação enviados pelo responsável do projeto. Cada PDF or
 | DOC-018 | Arquitetura de relatórios, indicadores e acesso à informação |
 | DOC-019 | Arquitetura de configuração, parametrização e personalização por tenant |
 | DOC-020 | Arquitetura de catálogo, produtos, preços e histórico comercial |
+| DOC-021 | Arquitetura de aquisição, custos e formação do resultado |
+| DOC-022 | Arquitetura de aquisição, recebimento e movimentação de estoque |
+| DOC-023 | Arquitetura de venda, entrega, baixa de estoque e reconhecimento comercial |
+| DOC-024 | Arquitetura de devoluções, cancelamentos, estornos, ajustes e exceções |
+| DOC-025 | Arquitetura de inventário, ajustes e conciliação de estoque |
+| DOC-026 | Arquitetura de integração financeira: obrigações, pagamentos, créditos, estornos e conciliação |
+| DOC-027 | Arquitetura de integração financeira externa e preparação para sistema financeiro |
+| DOC-028 | Arquitetura de identificadores, referências e rastreabilidade entre sistemas |
+| DOC-029 | Arquitetura de migração, importação, normalização e qualidade dos dados históricos |
+| DOC-030 | Arquitetura de notificações, comunicações e eventos ao usuário |
 
 Arquivos em `docs/especificacao/`.
