@@ -1,53 +1,55 @@
 # Roadmap do GESTOQUE
 
-Fonte: `docs/especificacao/FECHAMENTO_DA_REVISÃO_ARQUITETURAL_DOC001_a_DOC042` (itens 43, 49 e 57). A ordem das etapas é a recomendada pelo próprio Fechamento; nada aqui acrescenta arquitetura nova.
+Espelho de acompanhamento do **Roadmap Mestre de Desenvolvimento V1.0** (`docs/mestre/000_2`), lido junto com a Matriz Operacional de Implementação (`docs/mestre/000_3`). Em caso de divergência, vale o documento mestre. Este arquivo só registra o andamento; não cria regra nem fase.
 
-Situação atual: arquitetura conceitual consolidada, **aprovada para consolidação de especificação, não para implementação imediata**. O aplicativo está em branco.
+**Estado oficial:** arquitetura consolidada · requisitos em baseline · desenvolvimento apto para início controlado · produção não autorizada.
 
-## Etapa 0 — Acervo documental
+**Regras de execução:** uma fase só começa quando o gate da anterior foi atendido; o roadmap não é autorização automática; cada ciclo segue Contexto → Escopo → Requisitos → Restrições → Implementação → Teste → Evidência → Homologação; nada de solução provisória silenciosa.
 
-- [x] Guardar DOC-001 a DOC-042, o Fechamento e as duas Regras em `docs/especificacao/`
-- [x] DOC-037 não existe (confirmado)
-- [x] Fonte oficial definida: notificações = DOC-035 (substitui o DOC-030); busca/filtros = DOC-036 (substitui o DOC-031)
+## F0 — Governança e Preparação (fase atual)
 
-## Etapa 1 — Consolidação das matrizes (gate antes de implementar)
+- [x] F0.1 Baseline documental guardada: DOC-001 a DOC-042, Fechamento, Regras, Documento Mestre de Requisitos, Roadmap Mestre, Matriz Operacional e Matriz de Perfis
+- [x] Fontes oficiais definidas: notificações = DOC-035, busca/filtros = DOC-036; DOC-037 não existe
+- [ ] F0.2 Registro das decisões confirmadas (protegidas)
+- [ ] F0.3 Registro das pendências (confirmado / consolidado / pendente / validação)
+- [ ] F0.4 Zonas de governança G0 a G4
+- [ ] F0.5 Ambientes: desenvolvimento, homologação, produção — aguarda definição do responsável do projeto
+- [ ] F0.6 Controle de mudanças (registro de toda alteração estrutural)
 
-- [ ] M-01 — Entidades e Domínios
-- [ ] M-02 — Autoridade, Perfil, Permissão e Escopo (inclui a Regra de escopo do solicitante)
-- [ ] M-03 — Estados e Transições (pedido, item, financeiro, estoque, autorização)
-- [ ] M-05 — Regras de Negócio (fonte única; inclui a Regra de responsabilidade financeira por associado)
-- [ ] M-06 — Requisitos (requisito ↔ regra ↔ domínio ↔ teste)
-- [ ] M-04 — Eventos, e integrações
-- [ ] M-07 — Rastreabilidade
-- [ ] M-08 — Pendências e M-10 — Decisões
-- [ ] M-09 — Riscos
+Gate F0: baseline documental, regras G0, processo de mudança, ambiente de homologação e mecanismo de acompanhamento de versão.
 
-## Etapa 2 — Fechamento da Arquitetura V1.0
+## Preparação da F1 (item 27 do Roadmap Mestre)
 
-- [ ] Fechar a Arquitetura V1.0
-- [ ] Congelar formalmente os elementos G0 (Root, multi-tenancy, isolamento, autorização, auditoria, break-glass, governança, controle de mudança)
+- [ ] I — Matriz de Entidades da primeira versão
+- [ ] II — Matriz de Perfis e Permissões (MAT-036 está em V0.1, ainda não congelada) — validação do responsável do projeto
+- [ ] III — Matriz de Estados (estado atual → ação → condição → próximo estado → permissão → auditoria)
+- [ ] IV — Matriz de Requisitos (requisito → regra → entidade → processo → estado → permissão → teste)
+- [ ] V — Backlog da F1 em tarefas controladas
 
-## Etapa 3 — Especificação
+## Fases seguintes
 
-- [ ] Especificação funcional, módulo a módulo
-- [ ] Especificação técnica somente do necessário
+| Fase | Entrega | Depende de | Marco | Situação |
+| --- | --- | --- | --- | --- |
+| F1 | Fundação: Tenant, Root, break-glass, usuários, perfis/permissões/escopo, auditoria, segurança de acesso | F0 | M1 Plataforma Segura | Não iniciada |
+| F2 | Cadastros: associados, vínculos, responsabilidade financeira, seções/ramos, configurações do Tenant | F1 | M2 Base Operacional | Não iniciada |
+| F3 | Catálogo, preços, aquisições, estoque, Custo Médio, inventário inicial | F2 | M2 Base Operacional | Não iniciada |
+| F4 | Loja e pedidos: pedido multiassociado, aprovação parcial, estados do item, reposição, cancelamento | F3 | M3 Loja Funcional | Não iniciada |
+| F5 | Financeiro: obrigação, pagamento, pagamento parcial, pagamento por associado | F4 | M4 Operação Financeira | Não iniciada |
+| F6 | Operação comercial: autorização de pagamento posterior, separação, entrega, baixa, venda, conclusão | F5 | M5 Operação Comercial Completa | Não iniciada |
+| F7 | Econômico e controle: receita, custos, resultado, inventário, perdas, devoluções, estornos | F6 | M6 Controle Econômico | Não iniciada |
+| F8 | Informação: pesquisa, relatórios, exportação, dashboards, notificações, documentos | F4–F7 | M7 Gestão | Não iniciada |
+| F9 | Migração das planilhas e integrações | Sistema consolidado | M8 Dados Reais | Não iniciada |
+| F10 | Homologação e produção: teste integrado, exceções, segurança, regressão, UAT, Go/No-Go | Todas | M9 Plataforma Operacional | Não iniciada |
 
-## Etapa 4 — Implementação controlada
+## Bloqueios já apontados pelos documentos mestre
 
-- [ ] Implementar por módulo, somente depois de o módulo estar especificado: controlada → incremental → testável → homologável → auditável
-- [ ] Homologar (UAT proporcional a risco e impacto; na dúvida, pedir confirmação)
-- [ ] Liberar
+Dependem de decisão do responsável do projeto; não resolver por hipótese.
 
-## Pendências que bloqueiam decisões (não resolver por hipótese)
-
-Decisões do responsável do projeto; nenhuma deve ser inventada.
-
-- **Governança:** dupla autorização, procedimento break-glass, retenção de auditoria, critérios de congelamento
-- **Usuários:** catálogo de perfis, permissões, escopos, usuário em vários Tenants, delegações
-- **Financeiro:** unidade da obrigação (por item, por associado no pedido, ou conta derivada), reconhecimento de receita, vencimento, juros, créditos, estornos, devoluções, pagamento parcial, validação de pagamento
-- **Comercial:** fonte do preço, promoções, descontos, momento de fixação do preço
-- **Estoque:** reserva/comprometimento, momento da baixa, estoque negativo, devoluções, perdas, danos, localização, variações, lotes
-- **Custo (Custo Médio já confirmado):** gatilhos de atualização, precisão, arredondamento, perdas, doações, devoluções
-- **Integrações:** sistemas externos, contratos, autenticação, frequência, eventos, reconciliação, contingência
-- **Recuperação:** RPO, RTO, retenção, periodicidade, estratégia de backup, testes
-- **Técnicas:** tecnologia, banco de dados, API, provedor, infraestrutura, mecanismo de autenticação, de idempotência e de reserva de estoque
+- F1.3 Break-glass: mecanismo ainda não formalizado
+- F1.5 Perfis e permissões: matriz definitiva precisa ser validada antes da liberação ampla
+- F6.1 Autorização de pagamento posterior: alçada, responsável, validade, limite, revogação, uso
+- F6.5 Baixa de estoque: momento formal da baixa
+- F7.1 Receita: regra de reconhecimento
+- F7.5 Perdas e danos: tratamento econômico
+- F8.4 Dashboards: indicadores oficiais
+- F9.6 Integrações: sistema externo, contrato, autenticação, eventos, dados, responsabilidades, reconciliação

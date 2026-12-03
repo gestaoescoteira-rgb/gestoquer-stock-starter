@@ -1,6 +1,21 @@
 # Documentação do GESTOQUE
 
-Documentos de especificação enviados pelo responsável do projeto. Cada PDF original tem ao lado uma cópia em texto (`.txt`), extraída automaticamente para facilitar busca e leitura. Arquivos em `docs/especificacao/`.
+A documentação tem três níveis, nesta ordem de leitura: **Arquitetura → Requisitos → Roadmap → Implementação**.
+
+## Documentos mestre (`docs/mestre/`)
+
+Base para o desenvolvimento controlado. Cada original em Word (`.docx`) tem ao lado uma cópia em texto (`.md`).
+
+| Documento | Versão | Papel |
+| --- | --- | --- |
+| 000_1 — Documento Mestre de Requisitos | 1.0 | Fonte única de referência dos requisitos de negócio e de sistema (Nível 2) |
+| 000_2 — Roadmap Mestre de Desenvolvimento | 1.0 | Sequência de construção, fases F0 a F10, gates e marcos (Nível 3) |
+| 000_3 — Matriz Operacional de Implementação | 1.0 | Controle por domínio: entidades, regras, estados, permissões, testes, evidências e bloqueios |
+| 000_4 — Matriz de Perfis, Permissões e Escopos (MAT-036) | V0.1 | Perfis, permissões e escopos — em consolidação, ainda não congelada |
+
+## Arquitetura conceitual (`docs/especificacao/`) — Nível 1
+
+Documentos de especificação enviados pelo responsável do projeto. Cada PDF original tem ao lado uma cópia em texto (`.txt`), extraída automaticamente para facilitar busca e leitura. 
 
 | Documento | Tema |
 | --- | --- |
@@ -61,4 +76,4 @@ Documentos de especificação enviados pelo responsável do projeto. Cada PDF or
 - Notificações: a fonte oficial é o DOC-035 (mais atual); o DOC-030 fica guardado apenas como histórico. Busca e filtros: a fonte oficial é o DOC-036; o DOC-031 fica guardado apenas como histórico. Decisão do responsável do projeto.
 - O arquivo do DOC-005 traz "V0.2" no nome, mas o conteúdo declara versão 0.3.
 
-O roteiro de trabalho derivado do Fechamento está em `roadmap.md`, na raiz do projeto.
+O acompanhamento das fases do Roadmap Mestre está em `roadmap.md`, na raiz do projeto.

@@ -31,4 +31,5 @@ use the editor.
 
 ## Project rules
 
-- **Specification lives in `docs/especificacao/`.** The user's system documents (PDF plus a `.txt` extraction of each, indexed in `docs/README.md`) are the source of truth; read the relevant ones before building or changing a feature, and store new documents the user sends there the same way. Why: the user defines the system through these documents, not through chat.
+- **Documentation lives in `docs/`, indexed in `docs/README.md`.** `docs/mestre/` holds the master documents (requirements, master roadmap, implementation matrix, profiles matrix; `.docx` plus `.md` extraction) and `docs/especificacao/` the conceptual architecture (PDF plus `.txt` extraction). They are the source of truth: read the relevant ones before building or changing a feature, and store new documents the user sends the same way. Why: the user defines the system through these documents, not through chat.
+- **Work follows the phases and gates in `roadmap.md`**, which mirrors the master roadmap. Why: each phase depends on the previous one being approved by the user.
