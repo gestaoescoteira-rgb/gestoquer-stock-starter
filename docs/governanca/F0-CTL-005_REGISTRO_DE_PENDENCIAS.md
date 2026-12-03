@@ -2,8 +2,8 @@
 
 **Projeto:** GESTOQUE  
 **Identificador:** F0-CTL-005  
-**Versão:** 1.0  
-**Status:** Publicado — registro inicial  
+**Versão:** 1.1  
+**Status:** Publicado — versão 1.1, atualização dos estados de PEN-005 a PEN-008  
 **Escopo:** questões ainda não definidas, especificações complementares e validações necessárias para avançar com segurança.
 
 ## 1. Finalidade
