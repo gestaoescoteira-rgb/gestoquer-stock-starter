@@ -13,9 +13,18 @@ Base para o desenvolvimento controlado. Cada original em Word (`.docx`) tem ao l
 | 000_3 — Matriz Operacional de Implementação | 1.0 | Controle por domínio: entidades, regras, estados, permissões, testes, evidências e bloqueios |
 | 000_4 — Matriz de Perfis, Permissões e Escopos (MAT-036) | V0.1 | Perfis, permissões e escopos — em consolidação, ainda não congelada |
 
+## Governança e controle (`docs/governanca/`)
+
+Registros operacionais derivados dos documentos oficiais. Não substituem nem alteram os documentos mestres ou as especificações de origem.
+
+| Identificador | Documento | Finalidade |
+| --- | --- | --- |
+| F0-CTL-004 | [Registro de Decisões Confirmadas](governanca/F0-CTL-004_REGISTRO_DE_DECISOES_CONFIRMADAS.md) | Consolida decisões e princípios protegidos já estabelecidos na documentação. |
+| F0-CTL-005 | [Registro de Pendências e Validações](governanca/F0-CTL-005_REGISTRO_DE_PENDENCIAS.md) | Centraliza questões pendentes, validações e dependências por fase. |
+
 ## Arquitetura conceitual (`docs/especificacao/`) — Nível 1
 
-Documentos de especificação enviados pelo responsável do projeto. Cada PDF original tem ao lado uma cópia em texto (`.txt`), extraída automaticamente para facilitar busca e leitura. 
+Documentos de especificação enviados pelo responsável do projeto. Cada PDF original tem ao lado uma cópia em texto (`.txt`), extraída automaticamente para facilitar busca e leitura.
 
 | Documento | Tema |
 | --- | --- |
