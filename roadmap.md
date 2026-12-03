@@ -10,13 +10,13 @@ Espelho de acompanhamento do **Roadmap Mestre de Desenvolvimento V1.0** (`docs/m
 
 - [x] F0.1 Baseline documental guardada: DOC-001 a DOC-042, Fechamento, Regras, Documento Mestre de Requisitos, Roadmap Mestre, Matriz Operacional e Matriz de Perfis
 - [x] Fontes oficiais definidas: notificações = DOC-035, busca/filtros = DOC-036; DOC-037 não existe
-- [ ] F0.2 Registro das decisões confirmadas (protegidas)
-- [ ] F0.3 Registro das pendências (confirmado / consolidado / pendente / validação)
+- [x] F0.2 Registro das decisões confirmadas (protegidas): [F0-CTL-004](docs/governanca/F0-CTL-004_REGISTRO_DE_DECISOES_CONFIRMADAS.md)
+- [x] F0.3 Registro das pendências e validações: [F0-CTL-005](docs/governanca/F0-CTL-005_REGISTRO_DE_PENDENCIAS.md)
 - [ ] F0.4 Zonas de governança G0 a G4
 - [ ] F0.5 Ambientes: desenvolvimento, homologação, produção — aguarda definição do responsável do projeto
 - [ ] F0.6 Controle de mudanças (registro de toda alteração estrutural)
 
-Gate F0: baseline documental, regras G0, processo de mudança, ambiente de homologação e mecanismo de acompanhamento de versão.
+**Gate F0:** baseline documental, regras G0, processo de mudança, ambiente de homologação e mecanismo de acompanhamento de versão. A publicação de F0.2 e F0.3 não significa que o Gate F0 esteja concluído.
 
 ## Preparação da F1 (item 27 do Roadmap Mestre)
 
