@@ -33,14 +33,14 @@ Documentos de especificação enviados pelo responsável do projeto. Cada PDF or
 | DOC-027 | Arquitetura de integração financeira externa e preparação para sistema financeiro |
 | DOC-028 | Arquitetura de identificadores, referências e rastreabilidade entre sistemas |
 | DOC-029 | Arquitetura de migração, importação, normalização e qualidade dos dados históricos |
-| DOC-030 | Arquitetura de notificações, comunicações e eventos ao usuário |
-| DOC-031 | Arquitetura de busca, consulta, filtragem e navegação dos dados |
+| DOC-030 | Arquitetura de notificações, comunicações e eventos ao usuário — **substituído pelo DOC-035** |
+| DOC-031 | Arquitetura de busca, consulta, filtragem e navegação dos dados — **substituído pelo DOC-036** |
 | DOC-032 | Arquitetura de experiência operacional e fluxos de trabalho |
 | DOC-033 | Arquitetura de gestão de usuários, perfis, convites, vínculos e ciclo de vida de acesso |
 | DOC-034 | Arquitetura de convites, onboarding, recuperação de acesso e gestão de credenciais |
-| DOC-035 | Arquitetura de notificações, comunicações e eventos ao usuário |
-| DOC-036 | Arquitetura de pesquisa, filtros, consultas e navegação de dados |
-| DOC-037 | (não recebido) |
+| DOC-035 | Arquitetura de notificações, comunicações e eventos ao usuário — **fonte oficial** |
+| DOC-036 | Arquitetura de pesquisa, filtros, consultas e navegação de dados — **fonte oficial** |
+| DOC-037 | Não existe (confirmado pelo responsável do projeto) |
 | DOC-038 | Arquitetura de busca, histórico, linha do tempo e rastreabilidade da jornada operacional |
 | DOC-039 | Arquitetura de documentos, comprovantes, anexos e evidências operacionais |
 | DOC-040 | Arquitetura de integrações externas e interfaces de sistemas |
@@ -57,8 +57,8 @@ Documentos de especificação enviados pelo responsável do projeto. Cada PDF or
 
 ## Observações sobre o acervo
 
-- DOC-037 não foi recebido.
-- DOC-030 e DOC-035 tratam de notificações com conteúdos diferentes; DOC-031 e DOC-036 tratam de busca/filtros com conteúdos diferentes. Falta definir qual é a fonte oficial de cada tema (princípio de fonte única, item 46 do Fechamento).
+- DOC-037 não existe; a numeração salta de 036 para 038.
+- Notificações: a fonte oficial é o DOC-035 (mais atual); o DOC-030 fica guardado apenas como histórico. Busca e filtros: a fonte oficial é o DOC-036; o DOC-031 fica guardado apenas como histórico. Decisão do responsável do projeto.
 - O arquivo do DOC-005 traz "V0.2" no nome, mas o conteúdo declara versão 0.3.
 
 O roteiro de trabalho derivado do Fechamento está em `roadmap.md`, na raiz do projeto.

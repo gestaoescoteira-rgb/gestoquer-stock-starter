@@ -7,8 +7,8 @@ Situação atual: arquitetura conceitual consolidada, **aprovada para consolida�
 ## Etapa 0 — Acervo documental
 
 - [x] Guardar DOC-001 a DOC-042, o Fechamento e as duas Regras em `docs/especificacao/`
-- [ ] Receber o DOC-037 (não enviado) — aguarda o responsável do projeto
-- [ ] Definir a fonte oficial de notificações (DOC-030 ou DOC-035) e de busca/filtros (DOC-031 ou DOC-036) — aguarda o responsável do projeto
+- [x] DOC-037 não existe (confirmado)
+- [x] Fonte oficial definida: notificações = DOC-035 (substitui o DOC-030); busca/filtros = DOC-036 (substitui o DOC-031)
 
 ## Etapa 1 — Consolidação das matrizes (gate antes de implementar)
 
