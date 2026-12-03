@@ -27,10 +27,10 @@ Este registro utiliza **Pendente** e **Validação** como estados de acompanhame
 | PEN-002 | Dupla autorização / mecanismo de aprovação para ações críticas | Pendente | F1 e conforme aplicação | Definir quando se aplica, autoridades e evidências. |
 | PEN-003 | Retenção e proteção da auditoria | Pendente | F1 / governança | Definir política de retenção e requisitos de integridade. |
 | PEN-004 | Critérios formais de congelamento e descongelamento | Pendente | F0 | Formalizar critérios e autoridade para alteração de elementos protegidos. |
-| PEN-005 | Zonas de governança G0 a G4 | Pendente | F0 | Formalizar classificação, alcance, responsáveis e fluxo de mudança. |
-| PEN-006 | Ambientes de desenvolvimento, homologação e produção | Pendente | F0 | Definição do responsável do projeto; não presumir configuração ou provedor. |
-| PEN-007 | Processo formal de controle de mudanças | Pendente | F0 | Definir registro, avaliação de impacto, aprovação, evidência e rastreabilidade. |
-| PEN-008 | Mecanismo de acompanhamento de versão e release | Pendente | Gate F0 | Definir como versões, evidências e homologações serão registradas. |
+| PEN-005 | Zonas de governança G0 a G4 | Aprovada documentalmente | F0-CTL-004 — validação operacional pendente | O proprietário confirmou expressamente a aprovação do M-GOV-001 v1.0 em 03/12/2026. A indicação antiga de minuta no RTF fica superada por essa aprovação. Permanecem a comprovação das evidências de implementação e a validação dos critérios de congelamento/descongelamento, tratados separadamente em PEN-004. |
+| PEN-006 | Ambientes de desenvolvimento, homologação e produção | Modelo especificado e aprovado; implantação não comprovada | F0-CTL-005 — evidências operacionais pendentes | Especificação do modelo publicada. Ainda é necessário comprovar a separação efetiva dos ambientes e a disponibilidade do ambiente de homologação; provedor e arquitetura física não foram presumidos. |
+| PEN-007 | Processo formal de controle de mudanças | Procedimento aprovado e publicado; operacionalização pendente | F0-CTL-006 — evidências operacionais pendentes | Procedimento institucional publicado. Falta demonstrar sua aplicação em mudança real, com registro, análise, aprovação, execução, testes, evidências e homologação conforme aplicável. |
+| PEN-008 | Mecanismo de acompanhamento de versão e release | Procedimento aprovado e publicado; operacionalização pendente | F0-CTL-007 — evidências operacionais pendentes | Procedimento de controle de versões publicado. Permanecem pendentes a demonstração do mecanismo efetivamente adotado e a definição dos itens técnicos ainda abertos no procedimento, sem presumir SemVer, tags, branches, CI/CD ou estratégia de release. |
 
 ## 4. Usuários, perfis, permissões e escopos
 
@@ -125,3 +125,4 @@ Para cada pendência, o encerramento deverá registrar:
 | Versão | Situação | Descrição |
 |---|---|---|
 | 1.0 | Publicado | Registro inicial de pendências e validações identificadas nos documentos oficiais; nenhuma pendência foi resolvida por inferência. |
+| 1.1 | Atualizado | Atualização de PEN-005 a PEN-008 conforme aprovação expressa do M-GOV-001 e publicação dos procedimentos F0-CTL-005, F0-CTL-006 e F0-CTL-007; pendências operacionais preservadas. |
