@@ -34,5 +34,15 @@ Documentos de especificação enviados pelo responsável do projeto. Cada PDF or
 | DOC-028 | Arquitetura de identificadores, referências e rastreabilidade entre sistemas |
 | DOC-029 | Arquitetura de migração, importação, normalização e qualidade dos dados históricos |
 | DOC-030 | Arquitetura de notificações, comunicações e eventos ao usuário |
+| DOC-031 | Arquitetura de busca, consulta, filtragem e navegação dos dados |
+| DOC-032 | Arquitetura de experiência operacional e fluxos de trabalho |
+| DOC-033 | Arquitetura de gestão de usuários, perfis, convites, vínculos e ciclo de vida de acesso |
+| DOC-034 | Arquitetura de convites, onboarding, recuperação de acesso e gestão de credenciais |
+| DOC-035 | Arquitetura de notificações, comunicações e eventos ao usuário |
+| DOC-036 | Arquitetura de pesquisa, filtros, consultas e navegação de dados |
+| DOC-037 | (não recebido) |
+| DOC-038 | Arquitetura de busca, histórico, linha do tempo e rastreabilidade da jornada operacional |
+| DOC-039 | Arquitetura de documentos, comprovantes, anexos e evidências operacionais |
+| DOC-040 | Arquitetura de integrações externas e interfaces de sistemas |
 
 Arquivos em `docs/especificacao/`.
