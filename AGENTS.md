@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- **Specification lives in `docs/especificacao/`.** The user's system documents (PDF plus a `.txt` extraction of each, indexed in `docs/README.md`) are the source of truth; read the relevant ones before building or changing a feature, and store new documents the user sends there the same way. Why: the user defines the system through these documents, not through chat.
