@@ -1,8 +1,4 @@
-import {
-  createTenantContext,
-  createTenantId,
-  type Tenant,
-} from "./tenant";
+import { createTenantContext, createTenantId, type Tenant } from "./tenant";
 
 export const demoTenant: Tenant = Object.freeze({
   id: createTenantId("tenant-demo-001"),
