@@ -13,4 +13,4 @@ export const secondDemoTenant: Tenant = Object.freeze({
 /** Fictional-only options for the development Tenant switcher. */
 export const demoTenants: readonly Tenant[] = Object.freeze([demoTenant, secondDemoTenant]);
 
-export const demoTenantContext = createTenantContext(demoTenant.id);
+export const defaultDemoTenantContext = createTenantContext(demoTenant.id);
