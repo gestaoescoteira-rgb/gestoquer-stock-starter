@@ -21,7 +21,7 @@ export function getTenantForContext(
   const tenant = database.tenants.findById(activeContext.tenantId);
 
   if (!tenant) {
-    throw new Error("The active Tenant was not found in the simulated database.");
+    throw new Error("The Tenant referenced by the simulated context was not found in the database.");
   }
 
   return tenant;
