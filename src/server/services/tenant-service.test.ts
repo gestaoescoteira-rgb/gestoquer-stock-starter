@@ -4,7 +4,11 @@ import { createTenantContext, createTenantId } from "@/domain/tenant/tenant";
 import { demoTenant, demoTenants, secondDemoTenant } from "@/domain/tenant/demo-tenant";
 
 import { createDevelopmentDatabase } from "../data/development-database";
-import { getDemoTenantById, getTenantForContext, listDemoTenants } from "./tenant-service";
+import {
+  getDemoTenantById,
+  getTenantForContext,
+  listDemoTenants,
+} from "./tenant-service";
 
 describe("simulated Tenant service", () => {
   it("resolves the active Tenant through the in-memory database", () => {
@@ -43,12 +47,18 @@ describe("simulated Tenant service", () => {
     );
   });
 
+  it("rejects an empty Tenant identifier", () => {
+    const database = createDevelopmentDatabase();
+
+    expect(() => getDemoTenantById("   ", database)).toThrow("Tenant ID is required.");
+  });
+
   it("does not substitute a different Tenant when the requested ID is unknown", () => {
     const database = createDevelopmentDatabase();
 
-    expect(() =>
-      getTenantForContext(createTenantContext(createTenantId("tenant-not-seeded")), database),
-    ).toThrow("The active Tenant was not found in the simulated database.");
+    expect(() => getTenantForContext(createTenantContext(createTenantId("tenant-not-seeded")), database)).toThrow(
+      "The active Tenant was not found in the simulated database.",
+    );
     expect(() => getDemoTenantById("tenant-not-seeded", database)).toThrow(
       "The active Tenant was not found in the simulated database.",
     );
