@@ -1,4 +1,10 @@
-import { requireTenantContext, type Tenant, type TenantContext } from "@/domain/tenant/tenant";
+import {
+  createTenantContext,
+  createTenantId,
+  requireTenantContext,
+  type Tenant,
+  type TenantContext,
+} from "@/domain/tenant/tenant";
 import { demoTenantContext } from "@/domain/tenant/demo-tenant";
 
 import { developmentDatabase, type DevelopmentDatabase } from "../data/development-database";
@@ -21,7 +27,24 @@ export function getTenantForContext(
   return tenant;
 }
 
-/** Returns the fixed fictional Tenant used by the development environment. */
+/** Lists only the fictional Tenant options seeded for the development UI. */
+export function listDemoTenants(database: DevelopmentDatabase = developmentDatabase): Tenant[] {
+  return database.tenants.list();
+}
+
+/**
+ * Resolves a selected fictional Tenant by ID.
+ * The selection is a demonstration control, not an authenticated Tenant session.
+ */
+export function getDemoTenantById(
+  tenantId: string,
+  database: DevelopmentDatabase = developmentDatabase,
+): Tenant {
+  const context = createTenantContext(createTenantId(tenantId));
+  return getTenantForContext(context, database);
+}
+
+/** Returns the default fictional Tenant used by the development environment. */
 export function getActiveDemoTenant(): Tenant {
   return getTenantForContext(demoTenantContext);
 }
