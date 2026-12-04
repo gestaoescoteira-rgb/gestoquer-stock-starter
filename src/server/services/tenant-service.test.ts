@@ -1,9 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import {
-  createTenantContext,
-  createTenantId,
-} from "@/domain/tenant/tenant";
+import { createTenantContext, createTenantId } from "@/domain/tenant/tenant";
 import { demoTenant } from "@/domain/tenant/demo-tenant";
 
 import { createDevelopmentDatabase } from "../data/development-database";
@@ -13,17 +10,13 @@ describe("simulated Tenant service", () => {
   it("resolves the active Tenant through the in-memory database", () => {
     const database = createDevelopmentDatabase();
 
-    expect(
-      getTenantForContext(createTenantContext(demoTenant.id), database),
-    ).toEqual(demoTenant);
+    expect(getTenantForContext(createTenantContext(demoTenant.id), database)).toEqual(demoTenant);
   });
 
   it("does not resolve a Tenant that is absent from the database", () => {
     const database = createDevelopmentDatabase([]);
 
-    expect(() =>
-      getTenantForContext(createTenantContext(demoTenant.id), database),
-    ).toThrow(
+    expect(() => getTenantForContext(createTenantContext(demoTenant.id), database)).toThrow(
       "The active Tenant was not found in the simulated database.",
     );
   });
@@ -40,12 +33,7 @@ describe("simulated Tenant service", () => {
     const database = createDevelopmentDatabase();
 
     expect(() =>
-      getTenantForContext(
-        createTenantContext(createTenantId("tenant-not-seeded")),
-        database,
-      ),
-    ).toThrow(
-      "The active Tenant was not found in the simulated database.",
-    );
+      getTenantForContext(createTenantContext(createTenantId("tenant-not-seeded")), database),
+    ).toThrow("The active Tenant was not found in the simulated database.");
   });
 });
