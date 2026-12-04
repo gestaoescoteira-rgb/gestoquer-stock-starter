@@ -1,10 +1,22 @@
+import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { Building2, CheckCircle2, Code2, Database, GitBranch, ShieldAlert } from "lucide-react";
 
-import { getActiveDemoTenantFn } from "@/domain/tenant/tenant.functions";
+import {
+  getActiveDemoTenantFn,
+  getDemoTenantByIdFn,
+  listDemoTenantsFn,
+} from "@/domain/tenant/tenant.functions";
 
 export const Route = createFileRoute("/")({
-  loader: () => getActiveDemoTenantFn(),
+  loader: async () => {
+    const [activeTenant, tenants] = await Promise.all([
+      getActiveDemoTenantFn(),
+      listDemoTenantsFn(),
+    ]);
+
+    return { activeTenant, tenants };
+  },
   head: () => ({
     meta: [
       { title: "GESTOQUE | Fundação da plataforma" },
@@ -25,7 +37,25 @@ export const Route = createFileRoute("/")({
 });
 
 function Index() {
-  const activeTenant = Route.useLoaderData();
+  const { activeTenant: initialTenant, tenants } = Route.useLoaderData();
+  const [activeTenant, setActiveTenant] = useState(initialTenant);
+  const [isSwitchingTenant, setIsSwitchingTenant] = useState(false);
+  const [tenantSwitchError, setTenantSwitchError] = useState<string | null>(null);
+
+  async function handleTenantChange(event: React.ChangeEvent<HTMLSelectElement>) {
+    const tenantId = event.target.value;
+    setIsSwitchingTenant(true);
+    setTenantSwitchError(null);
+
+    try {
+      const selectedTenant = await getDemoTenantByIdFn({ data: { tenantId } });
+      setActiveTenant(selectedTenant);
+    } catch {
+      setTenantSwitchError("Não foi possível carregar o Tenant selecionado.");
+    } finally {
+      setIsSwitchingTenant(false);
+    }
+  }
 
   return (
     <main className="min-h-screen bg-background text-foreground">
@@ -77,10 +107,11 @@ function Index() {
                 Ambiente exclusivamente simulado
               </h2>
               <p className="mt-1 text-sm leading-6">
-                Esta entrega consulta um backend de desenvolvimento por meio de uma função executada
-                no servidor e utiliza um banco fictício em memória. Ainda não há autenticação ou
-                autorização real, persistência durável ou isolamento G0 de produção. Não utilize
-                informações pessoais ou dados reais neste ambiente.
+                Esta entrega consulta um backend de desenvolvimento por meio de funções executadas
+                no servidor e utiliza um banco fictício em memória. A alternância abaixo serve
+                somente para demonstração: ainda não há autenticação ou autorização real,
+                persistência durável ou isolamento G0 de produção. Não utilize informações
+                pessoais ou dados reais neste ambiente.
               </p>
             </div>
           </div>
@@ -93,27 +124,57 @@ function Index() {
               Contexto organizacional ativo
             </div>
 
-            {activeTenant ? (
-              <>
-                <h2 className="mt-5 text-2xl font-semibold tracking-tight">{activeTenant.name}</h2>
-                <p className="mt-2 text-sm text-muted-foreground">
-                  Identificador fictício:{" "}
-                  <code className="rounded bg-muted px-1.5 py-0.5 text-xs">{activeTenant.id}</code>
-                </p>
-                <div className="mt-6 flex flex-wrap gap-2">
-                  <span className="rounded-full bg-muted px-3 py-1 text-xs font-medium text-muted-foreground">
-                    Tenant de demonstração
-                  </span>
-                  <span className="rounded-full bg-muted px-3 py-1 text-xs font-medium text-muted-foreground">
-                    Contexto em memória
-                  </span>
-                </div>
-              </>
-            ) : (
-              <p className="mt-5 text-sm text-muted-foreground">
-                Nenhum Tenant de demonstração está configurado.
+            <div className="mt-5">
+              <label htmlFor="demo-tenant" className="mb-2 block text-sm font-medium">
+                Selecionar Tenant fictício
+              </label>
+              <select
+                id="demo-tenant"
+                value={activeTenant.id}
+                onChange={handleTenantChange}
+                disabled={isSwitchingTenant}
+                className="w-full rounded-lg border border-input bg-background px-3 py-2 text-sm text-foreground shadow-sm outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-wait disabled:opacity-60"
+              >
+                {tenants.map((tenant) => (
+                  <option key={tenant.id} value={tenant.id}>
+                    {tenant.name}
+                  </option>
+                ))}
+              </select>
+              <p className="mt-2 text-xs leading-5 text-muted-foreground">
+                A seleção solicita ao backend a resolução do Tenant. Ela não altera identidade,
+                sessão ou permissões.
               </p>
-            )}
+              {isSwitchingTenant && (
+                <p className="mt-2 text-xs text-muted-foreground" role="status">
+                  Carregando contexto demonstrativo…
+                </p>
+              )}
+              {tenantSwitchError && (
+                <p className="mt-2 text-xs text-destructive" role="alert">
+                  {tenantSwitchError}
+                </p>
+              )}
+            </div>
+
+            <div aria-live="polite" className="mt-6 border-t border-border pt-5">
+              <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+                Tenant resolvido pelo servidor
+              </p>
+              <h2 className="mt-3 text-2xl font-semibold tracking-tight">{activeTenant.name}</h2>
+              <p className="mt-2 text-sm text-muted-foreground">
+                Identificador fictício:{" "}
+                <code className="rounded bg-muted px-1.5 py-0.5 text-xs">{activeTenant.id}</code>
+              </p>
+              <div className="mt-5 flex flex-wrap gap-2">
+                <span className="rounded-full bg-muted px-3 py-1 text-xs font-medium text-muted-foreground">
+                  Tenant de demonstração
+                </span>
+                <span className="rounded-full bg-muted px-3 py-1 text-xs font-medium text-muted-foreground">
+                  Contexto em memória
+                </span>
+              </div>
+            </div>
 
             <div className="mt-8 border-t border-border pt-5">
               <div className="flex items-start gap-3">
@@ -172,9 +233,9 @@ function Index() {
                 Limite desta entrega
               </p>
               <p className="mt-2 text-sm leading-6 text-muted-foreground">
-                O banco fictício demonstra o fluxo de leitura no servidor e pode ser reiniciado com
-                o processo. Ele não substitui autenticação, autorização e isolamento reais na camada
-                de servidor e dados.
+                O banco fictício demonstra a resolução do Tenant no servidor e pode ser reiniciado
+                com o processo. A alternância é apenas didática; ela não substitui autenticação,
+                autorização e isolamento reais na camada de servidor e dados.
               </p>
             </div>
           </section>
