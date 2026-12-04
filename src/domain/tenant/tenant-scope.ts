@@ -44,3 +44,22 @@ export function findForTenant<T extends IdentifiableTenantScopedRecord>(
       record.id === recordId && record.tenantId === scopedContext.tenantId,
   );
 }
+
+/**
+ * Attaches the active Tenant to a new simulated record.
+ *
+ * The Tenant identifier is supplied by the trusted operation context rather
+ * than by the record payload, preventing callers from selecting another
+ * Tenant by submitting a tenantId field.
+ */
+export function attachTenantContext<T extends object>(
+  record: T,
+  context: TenantContext | null | undefined,
+): T & TenantScopedRecord {
+  const scopedContext = requireTenantContext(context);
+
+  return Object.freeze({
+    ...record,
+    tenantId: scopedContext.tenantId,
+  });
+}
