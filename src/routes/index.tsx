@@ -1,12 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import {
-  Building2,
-  CheckCircle2,
-  Code2,
-  Database,
-  GitBranch,
-  ShieldAlert,
-} from "lucide-react";
+import { Building2, CheckCircle2, Code2, Database, GitBranch, ShieldAlert } from "lucide-react";
 
 import { getActiveDemoTenantFn } from "@/domain/tenant/tenant.functions";
 
@@ -17,8 +10,7 @@ export const Route = createFileRoute("/")({
       { title: "GESTOQUE | Fundação da plataforma" },
       {
         name: "description",
-        content:
-          "Ambiente de desenvolvimento do GESTOQUE — fundação multi-tenant em construção.",
+        content: "Ambiente de desenvolvimento do GESTOQUE — fundação multi-tenant em construção.",
       },
       { property: "og:title", content: "GESTOQUE | Fundação da plataforma" },
       {
@@ -45,9 +37,7 @@ function Index() {
             </div>
             <div>
               <p className="text-lg font-semibold tracking-tight">GESTOQUE</p>
-              <p className="text-xs text-muted-foreground">
-                Plataforma de gestão escoteira
-              </p>
+              <p className="text-xs text-muted-foreground">Plataforma de gestão escoteira</p>
             </div>
           </div>
 
@@ -61,15 +51,13 @@ function Index() {
       <div className="mx-auto max-w-7xl px-5 py-8 sm:px-8 sm:py-10">
         <div className="mb-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="mb-2 text-sm font-medium text-primary">
-              F1 · Fundação da Plataforma
-            </p>
+            <p className="mb-2 text-sm font-medium text-primary">F1 · Fundação da Plataforma</p>
             <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
               Fundação multi-tenant
             </h1>
             <p className="mt-2 max-w-2xl text-sm leading-6 text-muted-foreground sm:text-base">
-              Primeira fatia técnica da fundação: contexto organizacional e
-              isolamento lógico dos dados simulados.
+              Primeira fatia técnica da fundação: contexto organizacional e isolamento lógico dos
+              dados simulados.
             </p>
           </div>
           <span className="inline-flex w-fit items-center gap-2 rounded-full border border-border bg-card px-3 py-1.5 text-xs font-medium">
@@ -89,10 +77,9 @@ function Index() {
                 Ambiente exclusivamente simulado
               </h2>
               <p className="mt-1 text-sm leading-6">
-                Esta entrega consulta um backend de desenvolvimento por meio de uma
-                função executada no servidor e utiliza um banco fictício em
-                memória. Ainda não há autenticação ou autorização real,
-                persistência durável ou isolamento G0 de produção. Não utilize
+                Esta entrega consulta um backend de desenvolvimento por meio de uma função executada
+                no servidor e utiliza um banco fictício em memória. Ainda não há autenticação ou
+                autorização real, persistência durável ou isolamento G0 de produção. Não utilize
                 informações pessoais ou dados reais neste ambiente.
               </p>
             </div>
@@ -108,14 +95,10 @@ function Index() {
 
             {activeTenant ? (
               <>
-                <h2 className="mt-5 text-2xl font-semibold tracking-tight">
-                  {activeTenant.name}
-                </h2>
+                <h2 className="mt-5 text-2xl font-semibold tracking-tight">{activeTenant.name}</h2>
                 <p className="mt-2 text-sm text-muted-foreground">
                   Identificador fictício:{" "}
-                  <code className="rounded bg-muted px-1.5 py-0.5 text-xs">
-                    {activeTenant.id}
-                  </code>
+                  <code className="rounded bg-muted px-1.5 py-0.5 text-xs">{activeTenant.id}</code>
                 </p>
                 <div className="mt-6 flex flex-wrap gap-2">
                   <span className="rounded-full bg-muted px-3 py-1 text-xs font-medium text-muted-foreground">
@@ -139,12 +122,10 @@ function Index() {
                   aria-hidden="true"
                 />
                 <div>
-                  <h3 className="text-sm font-semibold">
-                    Fonte dos dados desta tela
-                  </h3>
+                  <h3 className="text-sm font-semibold">Fonte dos dados desta tela</h3>
                   <p className="mt-1 text-sm leading-6 text-muted-foreground">
-                    Banco fictício em memória, consultado por uma função do servidor.
-                    Nenhum banco real ou serviço externo é utilizado.
+                    Banco fictício em memória, consultado por uma função do servidor. Nenhum banco
+                    real ou serviço externo é utilizado.
                   </p>
                 </div>
               </div>
@@ -156,12 +137,10 @@ function Index() {
               <GitBranch className="size-4" aria-hidden="true" />
               Entrega técnica
             </div>
-            <h2 className="mt-5 text-xl font-semibold tracking-tight">
-              F1.1 — Multi-tenancy
-            </h2>
+            <h2 className="mt-5 text-xl font-semibold tracking-tight">F1.1 — Multi-tenancy</h2>
             <p className="mt-2 text-sm leading-6 text-muted-foreground">
-              Contexto de Tenant resolvido pelo backend e camada de dados fictícia
-              executada no servidor.
+              Contexto de Tenant resolvido pelo backend e camada de dados fictícia executada no
+              servidor.
             </p>
 
             <ul className="mt-6 space-y-3">
@@ -193,17 +172,17 @@ function Index() {
                 Limite desta entrega
               </p>
               <p className="mt-2 text-sm leading-6 text-muted-foreground">
-                O banco fictício demonstra o fluxo de leitura no servidor e pode ser
-                reiniciado com o processo. Ele não substitui autenticação,
-                autorização e isolamento reais na camada de servidor e dados.
+                O banco fictício demonstra o fluxo de leitura no servidor e pode ser reiniciado com
+                o processo. Ele não substitui autenticação, autorização e isolamento reais na camada
+                de servidor e dados.
               </p>
             </div>
           </section>
         </div>
 
         <footer className="mt-8 border-t border-border pt-5 text-xs leading-5 text-muted-foreground">
-          GESTOQUE · F1 autorizada por DEC-F0-003 · Dados demonstrativos ·
-          Nenhuma publicação em Produção foi realizada por esta entrega.
+          GESTOQUE · F1 autorizada por DEC-F0-003 · Dados demonstrativos · Nenhuma publicação em
+          Produção foi realizada por esta entrega.
         </footer>
       </div>
     </main>
