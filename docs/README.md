@@ -29,6 +29,10 @@ A correspondência completa entre códigos normativos e nomes históricos está 
 
 Os controles F0-CTL-001 e F0-CTL-005 a F0-CTL-008 mantêm o escopo definido no REG-F0-001. A aprovação documental do M-GOV-001 não comprova congelamento técnico nem encerra automaticamente F0-CTL-004.
 
+- **MUD-2026-004 — Registro de Mudança:** [backend inicial e banco fictício em memória para F1.1](https://github.com/gestaoescoteira-rgb/gestoque/blob/main/docs/governanca/MUD-2026-004_F1_1_BACKEND_E_BANCO_FICTICIO.md).
+
+- **VER-2026-004 — Registro de Versão:** [commit F1.1 sincronizado e validado, aguardando homologação](https://github.com/gestaoescoteira-rgb/gestoque/blob/main/docs/governanca/VER-2026-004_F1_1_BACKEND_E_BANCO_FICTICIO.md).
+
 ## Arquitetura conceitual (`docs/especificacao/`) — Nível 1
 
 Documentos de especificação e extrações auxiliares. A fonte de autoridade, status e formato oficial de cada documento é o índice do repositório institucional: [gestoque/docs/README.md](https://github.com/gestaoescoteira-rgb/gestoque/blob/main/docs/README.md).
