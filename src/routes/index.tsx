@@ -110,8 +110,8 @@ function Index() {
                 Esta entrega consulta um backend de desenvolvimento por meio de funções executadas
                 no servidor e utiliza um banco fictício em memória. A alternância abaixo serve
                 somente para demonstração: ainda não há autenticação ou autorização real,
-                persistência durável ou isolamento G0 de produção. Não utilize informações
-                pessoais ou dados reais neste ambiente.
+                persistência durável ou isolamento G0 de produção. Não utilize informações pessoais
+                ou dados reais neste ambiente.
               </p>
             </div>
           </div>
