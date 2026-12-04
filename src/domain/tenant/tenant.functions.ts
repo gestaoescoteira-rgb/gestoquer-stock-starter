@@ -1,7 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 
 import {
-  getActiveDemoTenant,
+  getDefaultDemoTenant,
   getDemoTenantById,
   listDemoTenants,
 } from "@/server/services/tenant-service";
@@ -11,9 +11,9 @@ import {
  * Do not reuse this endpoint for private or real Tenant data without adding
  * the approved authentication and authorization boundary.
  */
-export const getActiveDemoTenantFn = createServerFn({
+export const getDefaultDemoTenantFn = createServerFn({
   method: "GET",
-}).handler(async () => getActiveDemoTenant());
+}).handler(async () => getDefaultDemoTenant());
 
 /** Returns the fictional Tenant choices available in the development UI. */
 export const listDemoTenantsFn = createServerFn({
@@ -28,5 +28,17 @@ export const listDemoTenantsFn = createServerFn({
 export const getDemoTenantByIdFn = createServerFn({
   method: "POST",
 })
-  .inputValidator((data: { tenantId: string }) => data)
+  .inputValidator((data: unknown) => {
+    if (
+      typeof data !== "object" ||
+      data === null ||
+      !("tenantId" in data) ||
+      typeof data.tenantId !== "string" ||
+      !data.tenantId.trim()
+    ) {
+      throw new Error("A valid fictional Tenant ID is required.");
+    }
+
+    return { tenantId: data.tenantId };
+  })
   .handler(async ({ data }) => getDemoTenantById(data.tenantId));
