@@ -7,7 +7,7 @@ import {
 } from "@/server/services/tenant-service";
 
 /**
- * Public development-only read endpoint for the fictional active Tenant.
+ * Public development-only read endpoint for the default fictional Tenant.
  * Do not reuse this endpoint for private or real Tenant data without adding
  * the approved authentication and authorization boundary.
  */
