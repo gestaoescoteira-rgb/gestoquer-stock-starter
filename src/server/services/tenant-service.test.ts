@@ -20,7 +20,7 @@ describe("simulated Tenant service", () => {
     expect(listDemoTenants(database)).toHaveLength(2);
   });
 
-  it("resolves either fictional Tenant selected by its identifier", () => {
+  it("resolves either fictional Tenant selected by its identifier without creating an operational context", () => {
     const database = createDevelopmentDatabase();
 
     expect(getDemoTenantById(demoTenant.id, database)).toEqual(demoTenant);
@@ -43,7 +43,7 @@ describe("simulated Tenant service", () => {
     );
   });
 
-  it("rejects an empty Tenant identifier", () => {
+  it("rejects an empty Tenant identifier in the demonstration lookup", () => {
     const database = createDevelopmentDatabase();
 
     expect(() => getDemoTenantById("   ", database)).toThrow("Tenant ID is required.");
@@ -56,7 +56,7 @@ describe("simulated Tenant service", () => {
       getTenantForContext(createTenantContext(createTenantId("tenant-not-seeded")), database),
     ).toThrow("The Tenant referenced by the simulated context was not found in the database.");
     expect(() => getDemoTenantById("tenant-not-seeded", database)).toThrow(
-      "The Tenant referenced by the simulated context was not found in the database.",
+      "The requested fictional Tenant was not found in the database.",
     );
   });
 });
