@@ -18,7 +18,7 @@ export const demoMemberships: readonly TenantMembership[] = Object.freeze([
     status: "active",
     validFrom: null,
     validUntil: null,
-  }),
+  } satisfies TenantMembership),
   Object.freeze({
     id: "membership-demo-002",
     userId: demoIdentity.id,
@@ -26,5 +26,5 @@ export const demoMemberships: readonly TenantMembership[] = Object.freeze([
     status: "active",
     validFrom: null,
     validUntil: null,
-  }),
+  } satisfies TenantMembership),
 ]);
