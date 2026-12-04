@@ -8,6 +8,10 @@ export interface TenantScopedRecord {
   readonly tenantId: TenantId;
 }
 
+export interface IdentifiableTenantScopedRecord extends TenantScopedRecord {
+  readonly id: string;
+}
+
 /**
  * In-memory scope helper used by the simulated data layer.
  *
@@ -22,4 +26,21 @@ export function listForTenant<T extends TenantScopedRecord>(
   const scopedContext = requireTenantContext(context);
 
   return records.filter((record) => record.tenantId === scopedContext.tenantId);
+}
+
+/**
+ * Simulates a direct-record lookup without allowing the record identifier to
+ * bypass the active Tenant scope. Missing context fails closed.
+ */
+export function findForTenant<T extends IdentifiableTenantScopedRecord>(
+  records: readonly T[],
+  recordId: string,
+  context: TenantContext | null | undefined,
+): T | undefined {
+  const scopedContext = requireTenantContext(context);
+
+  return records.find(
+    (record) =>
+      record.id === recordId && record.tenantId === scopedContext.tenantId,
+  );
 }
