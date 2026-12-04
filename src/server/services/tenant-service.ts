@@ -1,6 +1,4 @@
 import {
-  createTenantContext,
-  createTenantId,
   requireTenantContext,
   type Tenant,
   type TenantContext,
@@ -35,15 +33,29 @@ export function listDemoTenants(database: DevelopmentDatabase = developmentDatab
 }
 
 /**
- * Resolves a selected fictional Tenant by ID.
- * The selection is a demonstration control, not an authenticated Tenant session.
+ * Looks up a fictional Tenant for the development selector.
+ *
+ * This is a public demonstration lookup only. The supplied identifier is not
+ * converted into a TenantContext and must never be treated as authenticated
+ * identity, authorization, or an operational Tenant session.
  */
 export function getDemoTenantById(
   tenantId: string,
   database: DevelopmentDatabase = developmentDatabase,
 ): Tenant {
-  const context = createTenantContext(createTenantId(tenantId));
-  return getTenantForContext(context, database);
+  const requestedId = tenantId.trim();
+
+  if (!requestedId) {
+    throw new Error("Tenant ID is required.");
+  }
+
+  const tenant = database.tenants.findById(requestedId);
+
+  if (!tenant) {
+    throw new Error("The requested fictional Tenant was not found in the database.");
+  }
+
+  return tenant;
 }
 
 /** Returns the default fictional Tenant used by the development environment. */
