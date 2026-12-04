@@ -4,7 +4,7 @@ import { InMemoryTable } from "./in-memory-table";
 
 interface TestRecord {
   readonly id: string;
-  readonly label: string;
+  label: string;
 }
 
 describe("InMemoryTable", () => {
@@ -14,7 +14,13 @@ describe("InMemoryTable", () => {
     ]);
 
     const listed = table.list();
-    listed[0].label = "Changed outside the table";
+    const listedRecord = listed[0];
+
+    if (!listedRecord) {
+      throw new Error("Expected the seeded record to be listed.");
+    }
+
+    listedRecord.label = "Changed outside the table";
 
     expect(table.findById("record-1")).toEqual({
       id: "record-1",
