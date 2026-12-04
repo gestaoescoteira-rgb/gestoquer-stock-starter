@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import { createTenantContext, createTenantId } from "./tenant";
 import {
+  attachTenantContext,
   findForTenant,
   listForTenant,
   type IdentifiableTenantScopedRecord,
@@ -48,6 +49,41 @@ describe("tenant-scoped simulated data access", () => {
     expect(
       findForTenant(records, "record-2", createTenantContext(tenantA)),
     ).toBeUndefined();
+  });
+
+  it("assigns the Tenant from the trusted context when creating a record", () => {
+    const record = attachTenantContext(
+      { id: "record-3", label: "Novo registro" },
+      createTenantContext(tenantA),
+    );
+
+    expect(record).toEqual({
+      id: "record-3",
+      label: "Novo registro",
+      tenantId: tenantA,
+    });
+    expect(Object.isFrozen(record)).toBe(true);
+  });
+
+  it("does not allow a submitted Tenant ID to override the active context", () => {
+    const submittedRecord = {
+      id: "record-4",
+      label: "Tentativa de atribuição",
+      tenantId: tenantB,
+    };
+
+    const record = attachTenantContext(
+      submittedRecord,
+      createTenantContext(tenantA),
+    );
+
+    expect(record.tenantId).toBe(tenantA);
+  });
+
+  it("fails closed when creating a record without Tenant context", () => {
+    expect(() =>
+      attachTenantContext({ id: "record-5" }, undefined),
+    ).toThrow("Tenant context is required for this operation.");
   });
 
   it("fails closed when the Tenant context is missing", () => {
