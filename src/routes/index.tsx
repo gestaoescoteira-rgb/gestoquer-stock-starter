@@ -8,9 +8,10 @@ import {
   ShieldAlert,
 } from "lucide-react";
 
-import { demoTenant } from "@/domain/tenant/demo-tenant";
+import { getActiveDemoTenantFn } from "@/server/functions/tenant";
 
 export const Route = createFileRoute("/")({
+  loader: () => getActiveDemoTenantFn(),
   head: () => ({
     meta: [
       { title: "GESTOQUE | Fundação da plataforma" },
@@ -32,7 +33,7 @@ export const Route = createFileRoute("/")({
 });
 
 function Index() {
-  const activeTenant = demoTenant;
+  const activeTenant = Route.useLoaderData();
 
   return (
     <main className="min-h-screen bg-background text-foreground">
@@ -88,10 +89,11 @@ function Index() {
                 Ambiente exclusivamente simulado
               </h2>
               <p className="mt-1 text-sm leading-6">
-                Esta entrega utiliza dados fictícios em memória. Ainda não há
-                autenticação, autorização real, persistência ou isolamento
-                aplicado por um backend. Não utilize informações pessoais ou
-                dados reais neste ambiente.
+                Esta entrega consulta um backend de desenvolvimento por meio de uma
+                função executada no servidor e utiliza um banco fictício em
+                memória. Ainda não há autenticação ou autorização real,
+                persistência durável ou isolamento G0 de produção. Não utilize
+                informações pessoais ou dados reais neste ambiente.
               </p>
             </div>
           </div>
@@ -141,8 +143,8 @@ function Index() {
                     Fonte dos dados desta tela
                   </h3>
                   <p className="mt-1 text-sm leading-6 text-muted-foreground">
-                    Fixture local de demonstração. Nenhum banco de dados ou
-                    serviço externo é consultado.
+                    Banco fictício em memória, consultado por uma função do servidor.
+                    Nenhum banco real ou serviço externo é utilizado.
                   </p>
                 </div>
               </div>
@@ -158,8 +160,8 @@ function Index() {
               F1.1 — Multi-tenancy
             </h2>
             <p className="mt-2 text-sm leading-6 text-muted-foreground">
-              Estrutura inicial de identificação de Tenant e exigência explícita
-              de contexto nas consultas simuladas.
+              Contexto de Tenant resolvido pelo backend e camada de dados fictícia
+              executada no servidor.
             </p>
 
             <ul className="mt-6 space-y-3">
@@ -175,7 +177,7 @@ function Index() {
                   className="mt-0.5 size-4 shrink-0 text-emerald-600"
                   aria-hidden="true"
                 />
-                Contexto obrigatório para consultas simuladas.
+                Consulta do Tenant executada no servidor.
               </li>
               <li className="flex items-start gap-2.5 text-sm">
                 <CheckCircle2
@@ -191,10 +193,9 @@ function Index() {
                 Limite desta entrega
               </p>
               <p className="mt-2 text-sm leading-6 text-muted-foreground">
-                O filtro em memória é apenas uma simulação de comportamento.
-                Ele não substitui controles de autorização e isolamento na
-                camada de servidor e dados, que serão especificados antes da
-                integração real.
+                O banco fictício demonstra o fluxo de leitura no servidor e pode ser
+                reiniciado com o processo. Ele não substitui autenticação,
+                autorização e isolamento reais na camada de servidor e dados.
               </p>
             </div>
           </section>
