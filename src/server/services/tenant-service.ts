@@ -5,7 +5,7 @@ import {
   type Tenant,
   type TenantContext,
 } from "@/domain/tenant/tenant";
-import { demoTenantContext } from "@/domain/tenant/demo-tenant";
+import { defaultDemoTenantContext } from "@/domain/tenant/demo-tenant";
 
 import { developmentDatabase, type DevelopmentDatabase } from "../data/development-database";
 
@@ -45,6 +45,6 @@ export function getDemoTenantById(
 }
 
 /** Returns the default fictional Tenant used by the development environment. */
-export function getActiveDemoTenant(): Tenant {
-  return getTenantForContext(demoTenantContext);
+export function getDefaultDemoTenant(): Tenant {
+  return getTenantForContext(defaultDemoTenantContext);
 }
