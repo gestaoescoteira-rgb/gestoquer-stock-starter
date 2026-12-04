@@ -8,7 +8,7 @@ import {
   ShieldAlert,
 } from "lucide-react";
 
-import { getActiveDemoTenantFn } from "@/server/functions/tenant";
+import { getActiveDemoTenantFn } from "@/domain/tenant/tenant.functions";
 
 export const Route = createFileRoute("/")({
   loader: () => getActiveDemoTenantFn(),
