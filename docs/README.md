@@ -60,3 +60,9 @@ Os fundamentos G0, as pendências que bloqueiam componentes específicos, a homo
 
 - [MUD-2026-002 — Registro de Mudança](https://github.com/gestaoescoteira-rgb/gestoque/blob/main/docs/governanca/MUD-2026-002_REGISTRO_DA_PRIMEIRA_ENTREGA_F1_1.md): escopo, limites, aprovações e commits da primeira fatia técnica de multi-tenancy simulada.
 - [VER-2026-002 — Registro de Versão](https://github.com/gestaoescoteira-rgb/gestoque/blob/main/docs/governanca/VER-2026-002_REGISTRO_DA_PRIMEIRA_ENTREGA_F1_1.md): identifica a versão de Desenvolvimento sincronizada com o Lovable, sem homologação ou publicação em Produção.
+
+
+## Evolução F1.1 — atribuição do Tenant pelo contexto
+
+- [MUD-2026-003 — Registro de Mudança](https://github.com/gestaoescoteira-rgb/gestoque/blob/main/docs/governanca/MUD-2026-003_F1_1_ATRIBUICAO_DE_TENANT_E_TESTES.md): alteração, limites arquiteturais e resultados das verificações.
+- [VER-2026-003 — Registro de Versão](https://github.com/gestaoescoteira-rgb/gestoque/blob/main/docs/governanca/VER-2026-003_F1_1_ATRIBUICAO_DE_TENANT.md): versão sincronizada com Lovable, ainda não homologada.
