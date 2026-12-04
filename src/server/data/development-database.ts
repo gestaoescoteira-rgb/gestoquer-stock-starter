@@ -1,4 +1,4 @@
-import { demoTenant } from "@/domain/tenant/demo-tenant";
+import { demoTenants } from "@/domain/tenant/demo-tenant";
 import type { Tenant } from "@/domain/tenant/tenant";
 
 import { InMemoryTable } from "./in-memory-table";
@@ -12,7 +12,7 @@ export interface DevelopmentDatabase {
  * The seed is deliberately limited to fictional Tenant data.
  */
 export function createDevelopmentDatabase(
-  tenants: readonly Tenant[] = [demoTenant],
+  tenants: readonly Tenant[] = demoTenants,
 ): DevelopmentDatabase {
   return {
     tenants: new InMemoryTable(tenants),
