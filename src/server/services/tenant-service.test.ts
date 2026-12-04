@@ -11,7 +11,7 @@ import {
 } from "./tenant-service";
 
 describe("simulated Tenant service", () => {
-  it("resolves the active Tenant through the in-memory database", () => {
+  it("resolves a Tenant from an explicit simulated context", () => {
     const database = createDevelopmentDatabase();
 
     expect(getTenantForContext(createTenantContext(demoTenant.id), database)).toEqual(demoTenant);
