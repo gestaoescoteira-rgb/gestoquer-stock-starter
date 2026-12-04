@@ -8,13 +8,7 @@ import {
   ShieldAlert,
 } from "lucide-react";
 
-import { demoTenant, demoTenantContext } from "@/domain/tenant/demo-tenant";
-import { listForTenant } from "@/domain/tenant/tenant-scope";
-
-const demoTenants = listForTenant(
-  [demoTenant],
-  demoTenantContext,
-);
+import { demoTenant } from "@/domain/tenant/demo-tenant";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -38,7 +32,7 @@ export const Route = createFileRoute("/")({
 });
 
 function Index() {
-  const activeTenant = demoTenants[0];
+  const activeTenant = demoTenant;
 
   return (
     <main className="min-h-screen bg-background text-foreground">
