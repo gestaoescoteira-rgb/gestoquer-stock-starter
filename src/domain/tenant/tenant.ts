@@ -41,9 +41,7 @@ export function createTenantContext(tenantId: TenantId): TenantContext {
  * Runtime guard for boundaries that may receive untrusted or missing context.
  * A missing context must fail closed rather than return unscoped data.
  */
-export function requireTenantContext(
-  context: TenantContext | null | undefined,
-): TenantContext {
+export function requireTenantContext(context: TenantContext | null | undefined): TenantContext {
   if (!context?.tenantId) {
     throw new Error("Tenant context is required for this operation.");
   }
