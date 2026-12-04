@@ -1,14 +1,7 @@
-import {
-  requireTenantContext,
-  type Tenant,
-  type TenantContext,
-} from "@/domain/tenant/tenant";
+import { requireTenantContext, type Tenant, type TenantContext } from "@/domain/tenant/tenant";
 import { demoTenantContext } from "@/domain/tenant/demo-tenant";
 
-import {
-  developmentDatabase,
-  type DevelopmentDatabase,
-} from "../data/development-database";
+import { developmentDatabase, type DevelopmentDatabase } from "../data/development-database";
 
 /**
  * Resolves a Tenant through the simulated server-side data adapter.
