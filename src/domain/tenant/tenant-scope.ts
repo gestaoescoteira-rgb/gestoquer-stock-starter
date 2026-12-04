@@ -1,8 +1,4 @@
-import {
-  requireTenantContext,
-  type TenantContext,
-  type TenantId,
-} from "./tenant";
+import { requireTenantContext, type TenantContext, type TenantId } from "./tenant";
 
 export interface TenantScopedRecord {
   readonly tenantId: TenantId;
@@ -40,8 +36,7 @@ export function findForTenant<T extends IdentifiableTenantScopedRecord>(
   const scopedContext = requireTenantContext(context);
 
   return records.find(
-    (record) =>
-      record.id === recordId && record.tenantId === scopedContext.tenantId,
+    (record) => record.id === recordId && record.tenantId === scopedContext.tenantId,
   );
 }
 
