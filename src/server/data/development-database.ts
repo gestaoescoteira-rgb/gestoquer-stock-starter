@@ -1,3 +1,5 @@
+import { demoIdentity, demoMemberships } from "@/domain/access/demo-access";
+import type { TenantMembership, UserIdentity } from "@/domain/access/access";
 import { demoTenants } from "@/domain/tenant/demo-tenant";
 import type { Tenant } from "@/domain/tenant/tenant";
 
@@ -5,17 +7,23 @@ import { InMemoryTable } from "./in-memory-table";
 
 export interface DevelopmentDatabase {
   readonly tenants: InMemoryTable<Tenant>;
+  readonly identities: InMemoryTable<UserIdentity>;
+  readonly memberships: InMemoryTable<TenantMembership>;
 }
 
 /**
  * Creates an isolated fictional database instance for tests or development.
- * The seed is deliberately limited to fictional Tenant data.
+ * Its fixtures contain only fictional Tenant, identity, and membership data.
  */
 export function createDevelopmentDatabase(
   tenants: readonly Tenant[] = demoTenants,
+  identities: readonly UserIdentity[] = [demoIdentity],
+  memberships: readonly TenantMembership[] = demoMemberships,
 ): DevelopmentDatabase {
   return {
     tenants: new InMemoryTable(tenants),
+    identities: new InMemoryTable(identities),
+    memberships: new InMemoryTable(memberships),
   };
 }
 
