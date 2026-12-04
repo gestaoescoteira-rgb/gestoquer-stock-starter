@@ -47,10 +47,7 @@ describe("simulated Tenant service", () => {
     const database = createDevelopmentDatabase();
 
     expect(() =>
-      getTenantForContext(
-        createTenantContext(createTenantId("tenant-not-seeded")),
-        database,
-      ),
+      getTenantForContext(createTenantContext(createTenantId("tenant-not-seeded")), database),
     ).toThrow("The active Tenant was not found in the simulated database.");
     expect(() => getDemoTenantById("tenant-not-seeded", database)).toThrow(
       "The active Tenant was not found in the simulated database.",
