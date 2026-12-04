@@ -54,3 +54,9 @@ O acompanhamento das fases do Roadmap Mestre está em `roadmap.md`, na raiz do p
 A F1 — Fundação da Plataforma está autorizada para início por decisão expressa do proprietário em 2026-12-03. A autorização excepcional, sem avaliação retrospectiva de evidências da implementação anterior e sem declaração de encerramento operacional integral da F0, está registrada na [DEC-F0-003](https://github.com/gestaoescoteira-rgb/gestoque/blob/main/docs/especificacao/DEC-F0-003_AUTORIZACAO_EXCEPCIONAL_DE_ABERTURA_DA_F1.md) e no [MUD-2026-001](https://github.com/gestaoescoteira-rgb/gestoque/blob/main/docs/governanca/MUD-2026-001_REGISTRO_DE_ABERTURA_EXCEPCIONAL_DA_F1.md).
 
 Os fundamentos G0, as pendências que bloqueiam componentes específicos, a homologação formal da F1 pelo proprietário e a publicação manual em Produção permanecem obrigatórios.
+
+
+## Primeira entrega técnica registrada — F1.1
+
+- [MUD-2026-002 — Registro de Mudança](https://github.com/gestaoescoteira-rgb/gestoque/blob/main/docs/governanca/MUD-2026-002_REGISTRO_DA_PRIMEIRA_ENTREGA_F1_1.md): escopo, limites, aprovações e commits da primeira fatia técnica de multi-tenancy simulada.
+- [VER-2026-002 — Registro de Versão](https://github.com/gestaoescoteira-rgb/gestoque/blob/main/docs/governanca/VER-2026-002_REGISTRO_DA_PRIMEIRA_ENTREGA_F1_1.md): identifica a versão de Desenvolvimento sincronizada com o Lovable, sem homologação ou publicação em Produção.
