@@ -3,19 +3,19 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Building2, CheckCircle2, Code2, Database, GitBranch, ShieldAlert } from "lucide-react";
 
 import {
-  getActiveDemoTenantFn,
+  getDefaultDemoTenantFn,
   getDemoTenantByIdFn,
   listDemoTenantsFn,
 } from "@/domain/tenant/tenant.functions";
 
 export const Route = createFileRoute("/")({
   loader: async () => {
-    const [activeTenant, tenants] = await Promise.all([
-      getActiveDemoTenantFn(),
+    const [defaultTenant, tenants] = await Promise.all([
+      getDefaultDemoTenantFn(),
       listDemoTenantsFn(),
     ]);
 
-    return { activeTenant, tenants };
+    return { defaultTenant, tenants };
   },
   head: () => ({
     meta: [
@@ -37,8 +37,8 @@ export const Route = createFileRoute("/")({
 });
 
 function Index() {
-  const { activeTenant: initialTenant, tenants } = Route.useLoaderData();
-  const [activeTenant, setActiveTenant] = useState(initialTenant);
+  const { defaultTenant, tenants } = Route.useLoaderData();
+  const [selectedTenant, setSelectedTenant] = useState(defaultTenant);
   const [isSwitchingTenant, setIsSwitchingTenant] = useState(false);
   const [tenantSwitchError, setTenantSwitchError] = useState<string | null>(null);
 
@@ -49,7 +49,7 @@ function Index() {
 
     try {
       const selectedTenant = await getDemoTenantByIdFn({ data: { tenantId } });
-      setActiveTenant(selectedTenant);
+      setSelectedTenant(selectedTenant);
     } catch {
       setTenantSwitchError("Não foi possível carregar o Tenant selecionado.");
     } finally {
@@ -86,8 +86,8 @@ function Index() {
               Fundação multi-tenant
             </h1>
             <p className="mt-2 max-w-2xl text-sm leading-6 text-muted-foreground sm:text-base">
-              Primeira fatia técnica da fundação: contexto organizacional e isolamento lógico dos
-              dados simulados.
+              Primeira fatia técnica da fundação: identificação de Tenant e demonstração de seleção
+              entre registros organizacionais fictícios.
             </p>
           </div>
           <span className="inline-flex w-fit items-center gap-2 rounded-full border border-border bg-card px-3 py-1.5 text-xs font-medium">
@@ -121,7 +121,7 @@ function Index() {
           <section className="rounded-2xl border border-border bg-card p-6 shadow-sm sm:p-7">
             <div className="flex items-center gap-2 text-sm font-medium text-muted-foreground">
               <Building2 className="size-4" aria-hidden="true" />
-              Contexto organizacional ativo
+              Tenant selecionado para demonstração
             </div>
 
             <div className="mt-5">
@@ -130,7 +130,7 @@ function Index() {
               </label>
               <select
                 id="demo-tenant"
-                value={activeTenant.id}
+                value={selectedTenant.id}
                 onChange={handleTenantChange}
                 disabled={isSwitchingTenant}
                 className="w-full rounded-lg border border-input bg-background px-3 py-2 text-sm text-foreground shadow-sm outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-wait disabled:opacity-60"
@@ -142,8 +142,8 @@ function Index() {
                 ))}
               </select>
               <p className="mt-2 text-xs leading-5 text-muted-foreground">
-                A seleção solicita ao backend a resolução do Tenant. Ela não altera identidade,
-                sessão ou permissões.
+                A seleção consulta o registro fictício no backend. Ela não estabelece contexto de sessão,
+                identidade ou permissões.
               </p>
               {isSwitchingTenant && (
                 <p className="mt-2 text-xs text-muted-foreground" role="status">
@@ -159,19 +159,19 @@ function Index() {
 
             <div aria-live="polite" className="mt-6 border-t border-border pt-5">
               <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
-                Tenant resolvido pelo servidor
+                Tenant fictício retornado pelo backend
               </p>
-              <h2 className="mt-3 text-2xl font-semibold tracking-tight">{activeTenant.name}</h2>
+              <h2 className="mt-3 text-2xl font-semibold tracking-tight">{selectedTenant.name}</h2>
               <p className="mt-2 text-sm text-muted-foreground">
                 Identificador fictício:{" "}
-                <code className="rounded bg-muted px-1.5 py-0.5 text-xs">{activeTenant.id}</code>
+                <code className="rounded bg-muted px-1.5 py-0.5 text-xs">{selectedTenant.id}</code>
               </p>
               <div className="mt-5 flex flex-wrap gap-2">
                 <span className="rounded-full bg-muted px-3 py-1 text-xs font-medium text-muted-foreground">
                   Tenant de demonstração
                 </span>
                 <span className="rounded-full bg-muted px-3 py-1 text-xs font-medium text-muted-foreground">
-                  Contexto em memória
+                  Seleção local da demonstração
                 </span>
               </div>
             </div>
@@ -200,7 +200,7 @@ function Index() {
             </div>
             <h2 className="mt-5 text-xl font-semibold tracking-tight">F1.1 — Multi-tenancy</h2>
             <p className="mt-2 text-sm leading-6 text-muted-foreground">
-              Contexto de Tenant resolvido pelo backend e camada de dados fictícia executada no
+              Consulta de Tenant executada pelo backend sobre uma camada de dados fictícia no
               servidor.
             </p>
 
@@ -233,9 +233,9 @@ function Index() {
                 Limite desta entrega
               </p>
               <p className="mt-2 text-sm leading-6 text-muted-foreground">
-                O banco fictício demonstra a resolução do Tenant no servidor e pode ser reiniciado
-                com o processo. A alternância é apenas didática; ela não substitui autenticação,
-                autorização e isolamento reais na camada de servidor e dados.
+                O banco fictício demonstra consultas no servidor e pode ser reiniciado com o processo. A
+                seleção permanece apenas na tela e não estabelece um contexto operacional. Não
+                substitui autenticação, autorização ou isolamento estrutural entre Tenants.
               </p>
             </div>
           </section>
