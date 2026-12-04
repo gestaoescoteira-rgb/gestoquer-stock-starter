@@ -4,11 +4,7 @@ import { createTenantContext, createTenantId } from "@/domain/tenant/tenant";
 import { demoTenant, demoTenants, secondDemoTenant } from "@/domain/tenant/demo-tenant";
 
 import { createDevelopmentDatabase } from "../data/development-database";
-import {
-  getDemoTenantById,
-  getTenantForContext,
-  listDemoTenants,
-} from "./tenant-service";
+import { getDemoTenantById, getTenantForContext, listDemoTenants } from "./tenant-service";
 
 describe("simulated Tenant service", () => {
   it("resolves a Tenant from an explicit simulated context", () => {
