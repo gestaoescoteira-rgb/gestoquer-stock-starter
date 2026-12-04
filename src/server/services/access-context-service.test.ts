@@ -25,10 +25,18 @@ describe("simulated identity, membership, and Tenant context", () => {
     expect(first.kind).toBe("simulated");
   });
 
-  it("rejects a Tenant for which the fictional identity has no membership", () => {
+  it("rejects a known Tenant when the fictional identity has no membership for it", () => {
+    const database = createDevelopmentDatabase(undefined, undefined, []);
+
+    expect(() => resolveDemoTenantContext("tenant-demo-001", database, fixedNow)).toThrow(
+      "No valid simulated membership exists for this identity and Tenant.",
+    );
+  });
+
+  it("does not substitute another Tenant when the requested identifier is unknown", () => {
     const database = createDevelopmentDatabase();
 
-    expect(() => resolveDemoTenantContext("tenant-not-linked", database, fixedNow)).toThrow(
+    expect(() => resolveDemoTenantContext("tenant-not-seeded", database, fixedNow)).toThrow(
       "The requested fictional Tenant was not found in the database.",
     );
   });
@@ -63,6 +71,18 @@ describe("simulated identity, membership, and Tenant context", () => {
       validUntil: "2026-12-03T23:59:59.000Z",
     };
     const database = createDevelopmentDatabase(undefined, undefined, [expiredMembership]);
+
+    expect(() => resolveDemoTenantContext("tenant-demo-001", database, fixedNow)).toThrow(
+      "No valid simulated membership exists for this identity and Tenant.",
+    );
+  });
+
+  it("rejects malformed validity dates instead of treating them as open-ended", () => {
+    const malformedMembership: TenantMembership = {
+      ...demoMemberships[0]!,
+      validFrom: "not-a-date",
+    };
+    const database = createDevelopmentDatabase(undefined, undefined, [malformedMembership]);
 
     expect(() => resolveDemoTenantContext("tenant-demo-001", database, fixedNow)).toThrow(
       "No valid simulated membership exists for this identity and Tenant.",
