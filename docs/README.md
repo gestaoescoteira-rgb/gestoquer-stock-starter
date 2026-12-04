@@ -47,3 +47,10 @@ Consultar o índice institucional para a relação oficial e os status dos docum
 - A numeração dos controles F0 deve seguir o REG-F0-001 do repositório institucional, e não os códigos legados presentes nos nomes dos dois primeiros arquivos de governança publicados neste repositório.
 
 O acompanhamento das fases do Roadmap Mestre está em `roadmap.md`, na raiz do projeto.
+
+
+## Decisão vigente para início da implementação
+
+A F1 — Fundação da Plataforma está autorizada para início por decisão expressa do proprietário em 2026-12-03. A autorização excepcional, sem avaliação retrospectiva de evidências da implementação anterior e sem declaração de encerramento operacional integral da F0, está registrada na [DEC-F0-003](https://github.com/gestaoescoteira-rgb/gestoque/blob/main/docs/especificacao/DEC-F0-003_AUTORIZACAO_EXCEPCIONAL_DE_ABERTURA_DA_F1.md) e no [MUD-2026-001](https://github.com/gestaoescoteira-rgb/gestoque/blob/main/docs/governanca/MUD-2026-001_REGISTRO_DE_ABERTURA_EXCEPCIONAL_DA_F1.md).
+
+Os fundamentos G0, as pendências que bloqueiam componentes específicos, a homologação formal da F1 pelo proprietário e a publicação manual em Produção permanecem obrigatórios.
