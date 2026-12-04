@@ -1,11 +1,10 @@
 import { describe, expect, it } from "vitest";
 
+import { createTenantContext, createTenantId } from "./tenant";
 import {
-  createTenantContext,
-  createTenantId,
+  listForTenant,
   type TenantScopedRecord,
-} from "./tenant";
-import { listForTenant } from "./tenant-scope";
+} from "./tenant-scope";
 
 interface DemoRecord extends TenantScopedRecord {
   readonly id: string;
