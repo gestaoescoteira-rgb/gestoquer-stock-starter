@@ -142,12 +142,12 @@ function Index() {
                 ))}
               </select>
               <p className="mt-2 text-xs leading-5 text-muted-foreground">
-                A seleção consulta o registro fictício no backend. Ela não estabelece contexto de sessão,
-                identidade ou permissões.
+                A seleção consulta o registro fictício no backend. Ela não estabelece contexto de
+                sessão, identidade ou permissões.
               </p>
               {isSwitchingTenant && (
                 <p className="mt-2 text-xs text-muted-foreground" role="status">
-                  Carregando contexto demonstrativo…
+                  Consultando Tenant fictício…
                 </p>
               )}
               {tenantSwitchError && (
@@ -224,7 +224,7 @@ function Index() {
                   className="mt-0.5 size-4 shrink-0 text-emerald-600"
                   aria-hidden="true"
                 />
-                Testes de escopo entre Tenants e ausência de contexto.
+                Testes automatizados das regras de escopo simulado.
               </li>
             </ul>
 
@@ -233,9 +233,10 @@ function Index() {
                 Limite desta entrega
               </p>
               <p className="mt-2 text-sm leading-6 text-muted-foreground">
-                O banco fictício demonstra consultas no servidor e pode ser reiniciado com o processo. A
-                seleção permanece apenas na tela e não estabelece um contexto operacional. Não
-                substitui autenticação, autorização ou isolamento estrutural entre Tenants.
+                O banco fictício demonstra consultas no servidor e pode ser reiniciado com o
+                processo. A seleção permanece apenas na tela e não estabelece um contexto
+                operacional. Não substitui autenticação, autorização ou isolamento estrutural
+                entre Tenants.
               </p>
             </div>
           </section>
