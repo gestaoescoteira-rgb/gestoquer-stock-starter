@@ -9,9 +9,7 @@ interface TestRecord {
 
 describe("InMemoryTable", () => {
   it("lists and finds cloned records", () => {
-    const table = new InMemoryTable<TestRecord>([
-      { id: "record-1", label: "Original" },
-    ]);
+    const table = new InMemoryTable<TestRecord>([{ id: "record-1", label: "Original" }]);
 
     const listed = table.list();
     const listedRecord = listed[0];
@@ -35,15 +33,13 @@ describe("InMemoryTable", () => {
       id: "record-1",
       label: "New",
     });
-    expect(() =>
-      table.insert({ id: "record-1", label: "Duplicate" }),
-    ).toThrow('Record "record-1" already exists.');
+    expect(() => table.insert({ id: "record-1", label: "Duplicate" })).toThrow(
+      'Record "record-1" already exists.',
+    );
   });
 
   it("updates a record without allowing its identifier to change", () => {
-    const table = new InMemoryTable<TestRecord>([
-      { id: "record-1", label: "Before" },
-    ]);
+    const table = new InMemoryTable<TestRecord>([{ id: "record-1", label: "Before" }]);
 
     expect(
       table.update("record-1", (record) => ({
@@ -61,9 +57,7 @@ describe("InMemoryTable", () => {
   });
 
   it("rejects updates for missing records and deletes existing records", () => {
-    const table = new InMemoryTable<TestRecord>([
-      { id: "record-1", label: "Existing" },
-    ]);
+    const table = new InMemoryTable<TestRecord>([{ id: "record-1", label: "Existing" }]);
 
     expect(() => table.update("missing", (record) => record)).toThrow(
       'Record "missing" was not found.',
