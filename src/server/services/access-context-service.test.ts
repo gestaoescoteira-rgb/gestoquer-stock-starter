@@ -41,6 +41,18 @@ describe("simulated identity, membership, and Tenant context", () => {
     );
   });
 
+  it("does not accept a membership that belongs to a different identity", () => {
+    const otherIdentityMembership: TenantMembership = {
+      ...demoMemberships[0]!,
+      userId: "user-demo-other",
+    };
+    const database = createDevelopmentDatabase(undefined, undefined, [otherIdentityMembership]);
+
+    expect(() => resolveDemoTenantContext("tenant-demo-001", database, fixedNow)).toThrow(
+      "No valid simulated membership exists for this identity and Tenant.",
+    );
+  });
+
   it("rejects an inactive membership", () => {
     const inactiveMembership: TenantMembership = {
       ...demoMemberships[0]!,
