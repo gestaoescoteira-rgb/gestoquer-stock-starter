@@ -40,6 +40,21 @@ Foram disponibilizados modelos institucionais para [Registro de Mudança](https:
 
 **Atualização documental — 2026-12-03:** este espelho foi ajustado à revisão aprovada da DEC-F0-002 e do F0-CTL-005 v1.1. A Homologação é etapa formal no ambiente de Desenvolvimento do Lovable; Produção corresponde à versão publicada manualmente pelo proprietário. Esta atualização não declara encerramento operacional integral da F0; a abertura da F1 foi autorizada separadamente pela DEC-F0-003.
 
+## Atualização de acompanhamento — 2026-12-05 (posição vigente)
+
+Esta atualização documental prevalece sobre os registros históricos de acompanhamento de 04/12/2026 quanto à situação atual, sem alterar o Roadmap Mestre v1.0, fases, marcos, dependências ou gates.
+
+Fontes institucionais: [Backlog Controlado F1 v2.6](https://github.com/gestaoescoteira-rgb/gestoque/blob/main/docs/governanca/BACKLOG_CONTROLADO_F1_FUNDACAO_DA_PLATAFORMA.md), [Adendo ao Roadmap Mestre v0.1](https://github.com/gestaoescoteira-rgb/gestoque/blob/main/docs/governanca/ADENDO_ROADMAP_MESTRE_FECHAMENTO_DOCUMENTAL_M3_V0.1.md) e [Registro de Fechamento Documental M3 v1.0](https://github.com/gestaoescoteira-rgb/gestoque/blob/main/docs/especificacao/REGISTRO_FECHAMENTO_DOCUMENTAL_M3_CATALOGO_V1.0.md).
+
+- F0: preservada a dispensa excepcional DEC-F0-003, sem encerramento operacional integral.
+- F1: em andamento. F1.1 e F1.4 possuem fundação simulada; não comprovam autenticação, autorização ou isolamento G0 real. F1.2, F1.3, F1.6 e F1.7 não possuem conclusão ou homologação registrada.
+- F1.5: PEN-009 resolvida conceitualmente pela DEC-F1-004; seis perfis ordinários aprovados. Root e Break-Glass permanecem fora do catálogo ordinário. MAT-036 revisão de trabalho v1.4, sem congelamento da matriz definitiva; mestre v0.1 preservada. PEN-010 e PEN-011 abertas. PEN-001, PEN-002, PEN-003 e PEN-013 permanecem pendentes.
+- Deliberações funcionais registradas: M2 — Associados (DEC-F1-008), M4 — Preços (DEC-F1-005), M7 — Pedidos (DEC-F1-006), M8 — Pagamentos (DEC-F1-007). Aprovação documental não significa implementação ou homologação.
+- M3 — Catálogo (DEC-F1-009 e adendo de harmonização): fechado documentalmente em 05/12/2026, no limite cadastral e da integração conceitual com estoque. O fluxo operacional de estoque e suas pendências permanecem em aberto, assim como a parametrização geral multi-Tenant, permissões e escopos.
+- M3 — Catálogo não se confunde com o MARCO M3 — Loja Funcional. Nenhum marco M1–M9 é declarado concluído; em particular, os Marcos M2 e M3 permanecem sem conclusão.
+- Gate F1 não aprovado; F2 não liberada; F2–F10 permanecem não iniciadas como fases de implementação.
+- Banco fictício em memória; Supabase adiado. Não há nova evidência de execução de testes, lint, build, homologação ou sincronização Lovable nesta atualização. Não se autoriza alteração funcional, integração ou publicação em produção.
+
 ## Preparação da F1 (item 27 do Roadmap Mestre)
 
 - [ ] I — Matriz de Entidades da primeira versão
